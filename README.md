@@ -25,4 +25,6 @@ Memakai CodeIgniter 3 (PHP) dan Leaflet, tanpa database.
 | Judul web dan nama pembuat | `application/views/web/home.php` |
 | Peta dan isi popup | `application/views/peta_leaflet.php` |
 
-GitHub hanya menyimpan kodenya. Supaya web bisa dibuka lewat link, perlu hosting yang mendukung PHP.
+## Hosting di Railway
+
+Repo ini sudah siap dipasang di [Railway](https://railway.com): buat project baru, pilih **GitHub Repository**, pilih repo ini, lalu buat link publik di **Settings > Networking > Generate Domain**. Pengaturannya ada di `Dockerfile`, `railway.json`, dan `docker/start.sh`. Tiga file itu tidak dipakai di XAMPP.
