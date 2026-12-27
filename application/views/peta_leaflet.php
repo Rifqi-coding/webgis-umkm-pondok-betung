@@ -1,0 +1,298 @@
+<style>
+  .popup-umkm .leaflet-popup-content-wrapper { padding: 0; border-radius: 12px; overflow: hidden; }
+  .popup-umkm .leaflet-popup-content { margin: 0; width: 290px !important; font: 14px/1.45 Barlow, Arial, sans-serif; color: #2a1512; border: 0; }
+  .popup-umkm .foto { display: block; width: 100%; height: 140px; object-fit: cover; background: #eee; }
+  .popup-umkm .isi { padding: 12px 14px 14px; }
+  .popup-umkm .jenis { color: #c5161d; font-size: 13px; font-weight: 700; }
+  .popup-umkm h3 { margin: 1px 0 8px; font: 700 18px/1.25 Barlow, Arial, sans-serif; }
+  .popup-umkm .label { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 0 11px; margin: 0; border-bottom: 1px solid #eadfdc; font-size: 13px; font-weight: 700; }
+  .popup-umkm .label span { padding: 2px 9px; border: 1px solid transparent; border-radius: 5px; }
+  .popup-umkm .skala { background: #fff0b0; color: #5c4300; }
+  .popup-umkm .halal { background: #dcf3e3; color: #14633a; }
+  .popup-umkm .nonhalal { background: #fbdcdc; color: #96121a; }
+  .popup-umkm .label .harga { border-color: #d9cbc7; }
+  .popup-umkm .label .kosong { border: 1px dashed #c9bab6; color: #75615c; font-weight: 400; }
+  .popup-umkm ul { list-style: none; margin: 11px 0 13px; padding: 0; }
+  .popup-umkm li { display: grid; grid-template-columns: 22px 1fr; margin-bottom: 6px; }
+  .popup-umkm li i { color: #c5161d; padding-top: 3px; font-size: 13px; }
+  .popup-umkm li a { color: inherit; text-decoration: underline; }
+  .popup-umkm em { color: #75615c; }
+  .popup-umkm a.rute { display: block; padding: 10px; border-radius: 6px; background: #c5161d; color: #fff; text-align: center; font-weight: 700; }
+  .popup-umkm a.rute:hover { background: #a01016; text-decoration: none; }
+  .popup-umkm a.rute:focus-visible { outline: 3px solid #ffd91a; }
+  .popup-umkm a.leaflet-popup-close-button { top: 8px; right: 8px; width: 28px; height: 28px; padding: 0; border-radius: 50%; background: rgba(42,21,18,.8); color: #fff; font: 700 18px/27px Arial, sans-serif; }
+  /* Di HP, tombol peta disembunyikan selama popup terbuka supaya tidak menutupi isinya */
+  @media (max-width: 600px) { .popup-terbuka .leaflet-control-container { display: none; } }
+</style>
+<div class="content">
+  <div id="map" style="width: 100%; height: 100vh; min-height: 480px; color:black;"></div>
+</div>
+
+<script>
+  // Layer Group untuk masing-masing data GeoJSON
+  var umkmLayer = new L.LayerGroup();
+  var batasPondokBetung = new L.LayerGroup();
+  var batasKelurahan = new L.LayerGroup();
+  var batasKecamatan = new L.LayerGroup();
+
+  // Fokus peta ke Kelurahan Pondok Betung
+  // Layer yang ditulis di "layers" langsung tampil, sisanya bisa dinyalakan dari kontrol layer
+  var map = L.map('map', {
+    center: [-6.2632, 106.7495],
+    zoom: 15,
+    zoomControl: false,
+    layers: [batasPondokBetung, umkmLayer]
+  });
+
+  // 7.1 Basemap (Materi 11)
+  var GoogleSatelliteHybrid = L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
+    maxZoom: 21,
+    attribution: 'Map data &copy; Google'
+  }).addTo(map);
+
+  var Esri_NatGeoWorldMap = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/NatGeo_World_Map/MapServer/tile/{z}/{y}/{x}', {
+    attribution: 'Tiles &copy; Esri &mdash; National Geographic, Esri, DeLorme, NAVTEQ, UNEP-WCMC, USGS, NASA, ESA, METI, NRCAN, GEBCO, NOAA, iPC',
+    maxNativeZoom: 16,
+    maxZoom: 21
+  });
+
+  var GoogleMaps = new L.TileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+    maxZoom: 21,
+    opacity: 1.0,
+    attribution: 'Map data &copy; Google'
+  });
+
+  var GoogleRoads = new L.TileLayer('https://mt1.google.com/vt/lyrs=h&x={x}&y={y}&z={z}', {
+    maxZoom: 21,
+    opacity: 1.0,
+    attribution: 'Map data &copy; Google'
+  });
+
+  // Kontrol Layer (Grouped Layer Control)
+  var baseLayers = {
+    'Google Satellite Hybrid': GoogleSatelliteHybrid,
+    'Esri NatGeo World Map': Esri_NatGeoWorldMap,
+    'Google Maps': GoogleMaps,
+    'Google Roads': GoogleRoads
+  };
+
+  var groupedOverlays = {
+    "Peta Dasar": {
+      'Batas Kelurahan Pondok Betung': batasPondokBetung,
+      'Batas Kelurahan Tangsel': batasKelurahan,
+      'Batas Kecamatan Tangsel': batasKecamatan
+    },
+    "Peta Khusus (UMKM)": {
+      'UMKM Kuliner': umkmLayer
+    }
+  };
+
+  L.control.groupedLayers(baseLayers, groupedOverlays).addTo(map);
+
+  // Plugin Materi 9 (MiniMap, Geocoder, Locate, ZoomBar, Coordinates, Scale, Mata Angin)
+  var osmUrl = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+  var osmAttrib = 'Tiles &copy; Esri';
+  var osm2 = new L.TileLayer(osmUrl, {minZoom: 0, maxZoom: 13, attribution: osmAttrib});
+  var rect1 = {color: "#ff1100", weight: 3};
+  var rect2 = {color: "#0000AA", weight: 1, opacity: 0, fillOpacity: 0};
+  var miniMap = new L.Control.MiniMap(osm2, {
+    toggleDisplay: true,
+    position: "bottomright",
+    aimingRectOptions: rect1,
+    shadowRectOptions: rect2
+  }).addTo(map);
+
+  L.Control.geocoder({position: "topleft", collapsed: true}).addTo(map);
+
+  var locateControl = L.control.locate({
+    position: "topleft",
+    drawCircle: true,
+    follow: true,
+    setView: true,
+    keepCurrentZoomLevel: true,
+    markerStyle: { weight: 1, opacity: 0.8, fillOpacity: 0.8 },
+    circleStyle: { weight: 1, clickable: false },
+    icon: "fa fa-location-arrow",
+    metric: true,
+    strings: {
+      title: "Lokasi saya",
+      popup: "Anda berada dalam radius {distance} {unit} dari titik ini",
+      outsideMapBoundsMsg: "Lokasi Anda di luar batas peta"
+    },
+    locateOptions: {
+      maxZoom: 18,
+      watch: true,
+      enableHighAccuracy: true,
+      maximumAge: 10000,
+      timeout: 10000
+    }
+  }).addTo(map);
+
+  var zoom_bar = new L.Control.ZoomBar({position: 'topleft'}).addTo(map);
+
+  L.control.coordinates({
+    position: "bottomleft",
+    decimals: 5,
+    decimalSeperator: ",",
+    labelTemplateLat: "Latitude: {y}",
+    labelTemplateLng: "Longitude: {x}"
+  }).addTo(map);
+
+  L.control.scale({metric: true, position: "bottomleft"}).addTo(map);
+
+  var north = L.control({position: "bottomleft"});
+  north.onAdd = function(map) {
+    var div = L.DomUtil.create("div", "info legend");
+    div.innerHTML = '<img src="<?=base_url()?>assets/arah-mata-angin.png" style="width:130px; background:rgba(255,255,255,0.8); padding:6px; border-radius:50%; box-shadow:0 2px 6px rgba(0,0,0,0.25);">';
+    return div;
+  };
+  north.addTo(map);
+
+  map.on('popupopen popupclose', function(e) {
+    $(map.getContainer()).toggleClass('popup-terbuka', e.type === 'popupopen');
+  });
+
+  // Teks dari tabel isian selalu di-escape sebelum masuk ke HTML
+  function aman(teks) {
+    return $('<i>').text(teks == null ? '' : teks).html().replace(/"/g, '&quot;');
+  }
+
+  function barisInfo(ikon, isi) {
+    return '<li><i class="' + ikon + '" aria-hidden="true"></i><span>' +
+      (isi || '<em>Belum ada data</em>') + '</span></li>';
+  }
+
+  // Contoh isian: "Senin-Kamis 10.00-21.00 | Jumat 13.00-21.30"
+  function tulisJam(teks) {
+    return teks.split('|').map(function(bagian) {
+      var cocok = bagian.trim().match(/^([^0-9]*?)\s*(\d.*|tutup)$/i);
+      return cocok ? '<b>' + aman(cocok[1]) + '</b> ' + aman(cocok[2]) : aman(bagian.trim());
+    }).join('<br>');
+  }
+
+  // Popup titik UMKM: foto, skala, halal, harga, alamat, jam, layanan, telepon, rute
+  function popupUmkm(feature, layer) {
+    var p = feature.properties;
+    var urlFoto = '<?=base_url()?>assets/foto_umkm/' + encodeURIComponent(p.foto);
+    var titik = layer.getLatLng();
+    var urlRute = 'https://www.google.com/maps/dir/?api=1&destination=' + titik.lat + ',' + titik.lng;
+    var halal = /^halal$/i.test(p.status_halal);
+
+    layer.bindPopup(
+      '<a href="' + urlFoto + '" target="_blank" rel="noopener" title="Buka foto ukuran penuh">' +
+      '<img class="foto" src="' + urlFoto + '" alt="Foto ' + aman(p.nama_toko) + '"></a>' +
+      '<div class="isi">' +
+        '<div class="jenis">' + aman(p.jenis_usaha) + '</div>' +
+        '<h3>' + aman(p.nama_toko) + '</h3>' +
+        '<div class="label">' +
+          '<span class="' + (p.skala_usaha ? 'skala' : 'kosong') + '">' + (aman(p.skala_usaha) || 'Skala belum diisi') + '</span>' +
+          '<span class="' + (halal ? 'halal' : 'nonhalal') + '">' + aman(p.status_halal) + '</span>' +
+          '<span class="' + (p.kisaran_harga ? 'harga' : 'kosong') + '">' + (aman(p.kisaran_harga) || 'Harga belum diisi') + '</span>' +
+        '</div>' +
+        '<ul>' +
+          barisInfo('fas fa-map-marker-alt', aman(p.alamat)) +
+          barisInfo('far fa-clock', p.jam_buka && tulisJam(p.jam_buka)) +
+          barisInfo('fas fa-utensils', aman(p.layanan)) +
+          barisInfo('fas fa-phone', p.no_telepon && '<a href="tel:' + aman(p.no_telepon.replace(/[^0-9+]/g, '')) + '">' + aman(p.no_telepon) + '</a>') +
+        '</ul>' +
+        '<a class="rute" href="' + urlRute + '" target="_blank" rel="noopener"><i class="fas fa-location-arrow" aria-hidden="true"></i> Arahkan ke Google Maps</a>' +
+      '</div>',
+      { className: 'popup-umkm', minWidth: 290, maxWidth: 290, maxHeight: Math.max(300, map.getSize().y - 70) }
+    );
+    layer.bindTooltip(aman(p.nama_toko), { direction: 'top', offset: [0, -40] });
+  }
+
+  // Ikon marker dari file PNG di folder assets/
+  var iconUmkm = L.icon({
+    iconUrl: '<?=base_url()?>assets/marker_umkm.png',
+    iconSize: [33, 42],
+    iconAnchor: [16, 40],
+    popupAnchor: [0, -38]
+  });
+
+  // Data Titik UMKM (GeoJSON + isian assets/detail_umkm.csv)
+  $.getJSON("<?=base_url()?>home/data", function(data) {
+    L.geoJson(data, {
+      pointToLayer: function(feature, latlng) {
+        return L.marker(latlng, {icon: iconUmkm});
+      },
+      onEachFeature: popupUmkm
+    }).addTo(umkmLayer);
+  });
+
+  // Data Poligon 1: Batas Kelurahan Pondok Betung (wilayah studi)
+  // Pane sendiri supaya selalu berada di atas batas kelurahan dan kecamatan lain
+  map.createPane('paneStudi').style.zIndex = 450;
+  $.getJSON("<?=base_url()?>assets/batas_kelurahan_pondok_betung.geojson", function(data) {
+    L.geoJson(data, {
+      pane: 'paneStudi',
+      style: { color: "#ffe600", weight: 3, fillColor: "#fdbb84", fillOpacity: 0.2 },
+      onEachFeature: function(feature, layer) {
+        var p = feature.properties;
+        layer.bindPopup(
+          "<b>Kelurahan " + p.NAMOBJ + "</b><br>" +
+          "Kecamatan " + p.WADMKC + "<br>" +
+          p.WADMKK + ", " + p.WADMPR + "<br>" +
+          "Luas: " + angka(p.LUASWH) + " ha"
+        );
+      }
+    }).addTo(batasPondokBetung);
+  });
+
+  // Format angka gaya Indonesia, contoh 34.118 atau 211,6
+  function angka(n) {
+    return Number(n).toLocaleString('id-ID', { maximumFractionDigits: 1 });
+  }
+
+  function infoWilayah(p) {
+    return "Luas: " + angka(p.luas_ha) + " ha<br>" +
+      "Penduduk: " + angka(p.total_penduduk) + " jiwa (" + p.periode_penduduk + ")<br>" +
+      "<small>Sumber penduduk: " + p.sumber_penduduk + "</small>";
+  }
+
+  var warnaKecamatan = {
+    "Ciputat": "#fec44f",
+    "Ciputat Timur": "#78c679",
+    "Pamulang": "#756bb1",
+    "Pondok Aren": "#fdbb84",
+    "Serpong": "#3182bd",
+    "Serpong Utara": "#c994c7",
+    "Setu": "#c2e699"
+  };
+
+  // Data Poligon 2: Batas Kelurahan se-Tangerang Selatan
+  $.getJSON("<?=base_url()?>assets/kelurahan_tangsel_lengkap.geojson", function(data) {
+    L.geoJson(data, {
+      style: function(feature) {
+        return {
+          color: "#ffffff",
+          weight: 1.5,
+          fillColor: warnaKecamatan[feature.properties.kecamatan] || "#f7f7f7",
+          fillOpacity: 0.35
+        };
+      },
+      onEachFeature: function(feature, layer) {
+        var p = feature.properties;
+        layer.bindPopup("<b>Kelurahan " + p.kelurahan + "</b><br>Kecamatan " + p.kecamatan + "<br>" + infoWilayah(p));
+      }
+    }).addTo(batasKelurahan);
+  });
+
+  // Data Poligon 3: Batas Kecamatan se-Tangerang Selatan
+  $.getJSON("<?=base_url()?>assets/kecamatan_tangsel_lengkap.geojson", function(data) {
+    L.geoJson(data, {
+      style: function(feature) {
+        return {
+          color: "#ffffff",
+          weight: 2.5,
+          fillColor: warnaKecamatan[feature.properties.kecamatan] || "#f7f7f7",
+          fillOpacity: 0.45
+        };
+      },
+      onEachFeature: function(feature, layer) {
+        var p = feature.properties;
+        layer.bindPopup("<b>Kecamatan " + p.kecamatan + "</b><br>" + p.kota + ", " + p.provinsi + "<br>" + infoWilayah(p));
+      }
+    }).addTo(batasKecamatan);
+  });
+</script>
