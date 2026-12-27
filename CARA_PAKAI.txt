@@ -1,0 +1,14 @@
+WEBGIS UMKM PONDOK BETUNG
+
+1. Ekstrak folder "webgis_umkm" ke C:\xampp\htdocs\
+2. Buka XAMPP Control Panel, klik Start pada Apache (MySQL tidak perlu).
+3. Buka http://localhost/webgis_umkm/ di browser.
+   Laptop harus online supaya basemap Google/Esri dan pencarian lokasi muncul.
+
+YANG BISA DIGANTI
+- Judul web, nama kelompok, nama anggota:
+  application/views/web/home.php, baris 4 sampai 7
+- Skala, halal, jam buka, layanan, telepon, harga: assets/detail_umkm.csv (buka di Excel)
+- Nama, alamat, koordinat UMKM: assets/umkm_pondok_betung.geojson
+- Foto: assets/foto_umkm/ (nama file harus sama persis dengan kolom "foto" di GeoJSON)
+- Peta, warna, isi popup: application/views/peta_leaflet.php

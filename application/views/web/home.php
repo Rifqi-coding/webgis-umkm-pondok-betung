@@ -1,0 +1,119 @@
+<?php
+defined('BASEPATH') OR exit('No direct script access allowed');
+
+// ===== GANTI DI SINI: dipakai di seluruh halaman depan =====
+$nama_web = 'WebGIS UMKM Pondok Betung';
+$kelompok = 'Kelompok 9';
+$anggota  = 'Rifqi dan Zidane';
+
+// Data UMKM sama dengan yang dipakai peta
+$umkm = array();
+get_instance()->load->helper('umkm');
+$geo = data_umkm();
+foreach ($geo['features'] as $f) {
+    $p = $f['properties'];
+    $p['url_foto'] = base_url().'assets/foto_umkm/'.rawurlencode($p['foto']);
+    // Alamat singkat: buang bagian kelurahan, kecamatan, kota yang sama untuk semua titik
+    $singkat = preg_split('/(^|,\s*)(Pd\. Betung,|Bintaro,)?\s*Kec\. /', $p['alamat']);
+    $p['alamat_singkat'] = trim($singkat[0]) !== '' ? $singkat[0] : 'Pondok Betung';
+    $p['alamat_singkat'] = preg_replace('/^[A-Z0-9]{4}\+[A-Z0-9]{2,3},\s*/', '', $p['alamat_singkat']); // buang kode plus Google
+    $umkm[] = $p;
+}
+?>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><?=$nama_web?></title>
+<link rel="shortcut icon" href="<?=base_url()?>assets/web/images/favicon.png" type="image/png">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.55 Barlow,Arial,sans-serif;color:#2a1512;background:#fff}
+.lebar{max-width:1180px;margin:auto;padding:0 24px}
+a{color:inherit}a:focus-visible{outline:3px solid #1b1b1b;outline-offset:3px}
+h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+.spanduk{background:#c5161d;color:#fff}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px 24px;padding:18px 0;font-weight:700}
+nav div{display:flex;gap:24px}nav a{text-decoration:none}nav div a:hover{text-decoration:underline;text-underline-offset:5px}
+.isi{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;padding:36px 0 64px}
+h1{font-size:clamp(44px,6.4vw,84px);color:#ffd91a}
+.isi p{font-size:19px;max-width:34em;margin:20px 0 28px}
+.tombol{display:inline-block;background:#ffd91a;color:#2a1512;font-weight:700;text-decoration:none;padding:13px 26px;border-radius:4px}
+.tombol:hover{background:#fff}
+.kolase{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kolase img{width:100%;height:190px;object-fit:cover;display:block;border:5px solid #fff}
+section{padding:68px 0}
+h2{font-size:clamp(32px,4vw,46px);color:#c5161d}
+.sub{margin:10px 0 30px;max-width:40em}
+.kartu{display:grid;grid-template-columns:repeat(4,1fr);gap:30px 22px}
+.kartu a{text-decoration:none;display:block}
+.kartu img{width:100%;height:180px;object-fit:cover;display:block;background:#eee}
+.kartu b{display:block;font-size:19px;line-height:1.25;margin-top:11px}
+.kartu span{display:block;font-size:15px;line-height:1.4;color:#6b4d48;margin-top:4px}
+.kartu a:hover b,.kartu a.aktif b{color:#c5161d;text-decoration:underline;text-underline-offset:4px}
+.peta{background:#ffd91a}.peta h2{color:#2a1512}
+iframe{width:100%;height:620px;border:6px solid #fff;display:block;background:#fff}
+footer{background:#2a1512;color:#f3e4e1;padding:44px 0}
+footer p{max-width:46em;margin:0 0 12px}
+@media(max-width:900px){.isi{grid-template-columns:1fr;gap:32px}.kartu{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.kartu img,.kolase img{height:130px}iframe{height:620px}}
+</style>
+</head>
+<body>
+<header class="spanduk"><div class="lebar">
+  <nav><a href="<?=base_url()?>"><?=$nama_web?></a><div><a href="#umkm">UMKM</a><a href="#peta">Peta</a><a href="#tentang">Tentang</a></div></nav>
+  <div class="isi">
+    <div>
+      <h1>Jajan apa di Pondok Betung?</h1>
+      <p><?=count($umkm)?> UMKM kuliner di Kelurahan Pondok Betung, Tangerang Selatan, lengkap dengan foto, alamat, status halal, dan titiknya di peta.</p>
+      <a class="tombol" href="#peta">Buka peta</a>
+    </div>
+    <div class="kolase"><?php foreach (array(4, 17, 11, 8) as $i): ?><img src="<?=$umkm[$i]['url_foto']?>" alt="<?=html_escape($umkm[$i]['nama_toko'])?>"><?php endforeach; ?></div>
+  </div>
+</div></header>
+<section id="umkm"><div class="lebar">
+  <h2>Daftar UMKM</h2>
+  <p class="sub">Klik salah satu untuk melihat lokasinya di peta.</p>
+  <div class="kartu">
+<?php foreach ($umkm as $u): ?>
+    <a href="#peta" data-umkm="<?=html_escape($u['id_umkm'])?>"><img src="<?=$u['url_foto']?>" alt="" loading="lazy"><b><?=html_escape($u['nama_toko'])?></b><span><?=html_escape($u['alamat_singkat'])?></span></a>
+<?php endforeach; ?>
+  </div>
+</div></section>
+<section id="peta" class="peta"><div class="lebar">
+  <h2>Peta UMKM</h2>
+  <p class="sub">Klik marker untuk melihat detail. Basemap dan batas wilayah bisa diganti dari ikon di pojok kanan atas peta.</p>
+  <iframe id="petaFrame" src="<?=base_url()?>home" title="Peta <?=$nama_web?>" allowfullscreen></iframe>
+</div></section>
+<footer id="tentang"><div class="lebar">
+  <p>Aplikasi ini dikembangkan oleh <?=$kelompok?> (<?=$anggota?>) untuk tugas mata kuliah Aplikasi Sistem Informasi Geografi, memakai data GeoJSON (EPSG:4326), CodeIgniter 3, dan Leaflet.</p>
+</div></footer>
+<script>
+  // Klik nama UMKM: peta di iframe pindah ke titiknya dan membuka popup
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest('[data-umkm]');
+    if (!el) return;
+    var peta = document.getElementById('petaFrame');
+    var w = peta.contentWindow;
+    if (!w || !w.umkmLayer) return;
+    e.preventDefault();
+    peta.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    w.umkmLayer.eachLayer(function (grup) {
+      grup.eachLayer(function (m) {
+        if (m.feature.properties.id_umkm === el.dataset.umkm) {
+          w.map.closePopup();
+          // Pusat peta digeser ke atas titik supaya popup dan fotonya muat
+          var pusat = w.map.project(m.getLatLng(), 17).subtract([0, 260]);
+          w.map.setView(w.map.unproject(pusat, 17), 17, { animate: false });
+          m.openPopup();
+        }
+      });
+    });
+    document.querySelectorAll('[data-umkm].aktif').forEach(function (x) { x.classList.remove('aktif'); });
+    el.classList.add('aktif');
+  });
+</script>
+</body>
+</html>
