@@ -13,7 +13,7 @@ if ( ! function_exists('data_umkm'))
     {
         $geo = json_decode(file_get_contents(FCPATH.'assets/umkm_pondok_betung.geojson'), TRUE);
         $detail = baca_detail_umkm(FCPATH.'assets/detail_umkm.csv');
-        $kolom = array('skala_usaha', 'status_halal', 'jam_buka', 'layanan', 'no_telepon', 'kisaran_harga');
+        $kolom = array('keterangan', 'skala_usaha', 'status_halal', 'jam_buka', 'layanan', 'no_telepon', 'kisaran_harga');
 
         foreach ($geo['features'] as &$f)
         {
