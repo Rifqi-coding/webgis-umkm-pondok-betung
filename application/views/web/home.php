@@ -5,6 +5,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 $nama_web = 'WebGIS UMKM Pondok Betung NIH';
 $kelompok = 'Kelompok 9 (Sembilan)';
 $anggota  = 'Rifqi dan Zidane';
+$profil_wilayah = 'Kelurahan Pondok Betung, Kecamatan Pondok Aren, Kota Tangerang Selatan, Banten. Luasnya 211,6 ha dengan 34.118 penduduk (Disdukcapil, Semester II 2024).';
 
 // Data UMKM sama dengan yang dipakai peta
 $umkm = array();
@@ -47,12 +48,13 @@ h1{font-size:clamp(44px,6.4vw,84px);color:#ffd91a}
 .tombol-ket:hover,.tombol-ket[aria-expanded="true"]{background:#fff;border-color:#fff;color:#2a1512}
 .aksi :focus-visible{outline:3px solid #fff;outline-offset:3px}
 .panel-ket{margin-top:18px;max-width:560px;padding:18px 22px 20px;border-top:4px solid #ffd91a;border-radius:4px;background:#fff;color:#2a1512}
-.panel-ket h2{font:700 20px/1.3 Barlow,Arial,sans-serif;margin-bottom:6px}
-.isi .panel-ket p{font-size:16px;margin:0 0 12px}
+.panel-ket h2{font:700 20px/1.3 Barlow,Arial,sans-serif;color:#2a1512}
+.panel-ket h2+h3{margin-top:10px}
+.panel-ket h3{margin:18px 0 6px;font-size:17px;line-height:1.3;color:#c5161d}
 .panel-ket dl{margin:0;font-size:16px}
 .panel-ket dl div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:7px 0;border-top:1px solid #eadfdc}
 .panel-ket dt{font-weight:700}.panel-ket dd{margin:0}
-.kolase{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kolase{align-self:start;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .kolase img{width:100%;height:190px;object-fit:cover;display:block;border:5px solid #fff}
 section{padding:68px 0}
 h2{font-size:clamp(32px,4vw,46px);color:#c5161d}
@@ -92,7 +94,13 @@ footer a:focus-visible{outline-color:#ffd91a}
       </div>
       <div class="panel-ket" id="panelKet" hidden>
         <h2>Keterangan</h2>
-        <p>Web ini berisi peta tempat makan, jajan, dan ngopi di Kelurahan Pondok Betung, Kecamatan Pondok Aren.</p>
+        <h3>Profil</h3>
+        <dl>
+          <div><dt>Wilayah</dt><dd><?=$profil_wilayah?></dd></div>
+          <div><dt>Web</dt><dd>Peta <?=count($umkm)?> UMKM kuliner: tempat makan, jajan, dan ngopi di Pondok Betung.</dd></div>
+          <div><dt>Pembuat</dt><dd><?=$kelompok?>: <?=$anggota?>, untuk tugas mata kuliah Aplikasi Sistem Informasi Geografi.</dd></div>
+        </dl>
+        <h3>Isi web</h3>
         <dl>
           <div><dt>Daftar UMKM</dt><dd>Foto dan alamat <?=count($umkm)?> UMKM. Klik salah satu untuk membuka titiknya di peta.</dd></div>
           <div><dt>Peta</dt><dd>Klik ikon oranye untuk melihat jam buka, harga, layanan, dan keterangan tiap toko.</dd></div>
