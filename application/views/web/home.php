@@ -97,7 +97,7 @@ footer a:focus-visible{outline-color:#ffd91a}
         <h3>Profil</h3>
         <dl>
           <div><dt>Wilayah</dt><dd><?=$profil_wilayah?></dd></div>
-          <div><dt>Web</dt><dd>Peta <?=count($umkm)?> UMKM kuliner: tempat makan, jajan, dan ngopi di Pondok Betung.</dd></div>
+          <div><dt>Web</dt><dd>Peta <?=count($umkm)?> UMKM kuliner di Pondok Betung. Tujuannya memudahkan orang mencari lokasi dan informasi tempat makan, jajan, dan ngopi.</dd></div>
           <div><dt>Pembuat</dt><dd><?=$kelompok?>: <?=$anggota?>, untuk tugas mata kuliah Aplikasi Sistem Informasi Geografi.</dd></div>
         </dl>
         <h3>Isi web</h3>
