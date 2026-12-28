@@ -21,6 +21,23 @@
   .popup-umkm a.rute:hover { background: #a01016; text-decoration: none; }
   .popup-umkm a.rute:focus-visible { outline: 3px solid #ffd91a; }
   .popup-umkm a.leaflet-popup-close-button { top: 8px; right: 8px; width: 28px; height: 28px; padding: 0; border-radius: 50%; background: rgba(42,21,18,.8); color: #fff; font: 700 18px/27px Arial, sans-serif; }
+  /* Popup keterangan wilayah studi (Kelurahan Pondok Betung) */
+  .popup-wilayah .leaflet-popup-content-wrapper { padding: 0; border-radius: 12px; overflow: hidden; }
+  .popup-wilayah .leaflet-popup-content { margin: 0; width: 290px !important; font: 14px/1.45 Barlow, Arial, sans-serif; color: #2a1512; border: 0; }
+  .popup-wilayah .kepala { padding: 12px 44px 12px 14px; background: #c5161d; border-bottom: 4px solid #ffd91a; color: #fff; font-size: 13px; }
+  .popup-wilayah h3 { margin: 0 0 2px; color: #fff; font: 700 18px/1.25 Barlow, Arial, sans-serif; }
+  .popup-wilayah .isi { padding: 12px 14px 14px; }
+  .popup-wilayah h4 { margin: 0 0 4px; color: #c5161d; font: 700 14px/1.3 Barlow, Arial, sans-serif; }
+  .popup-wilayah dl { margin: 0 0 12px; }
+  .popup-wilayah dl div { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; border-bottom: 1px solid #eadfdc; }
+  .popup-wilayah dt { font-weight: 400; color: #75615c; }
+  .popup-wilayah dd { margin: 0; text-align: right; font-weight: 700; }
+  .popup-wilayah ul { list-style: none; margin: 0 0 11px; padding: 0; }
+  .popup-wilayah li { display: grid; grid-template-columns: 34px 1fr; align-items: center; margin-top: 5px; }
+  .popup-wilayah li img { height: 24px; margin-left: 2px; }
+  .popup-wilayah .garis { width: 24px; height: 16px; border: 3px solid #ffe600; background: #b98a68; }
+  .popup-wilayah .sumber { color: #75615c; font-size: 12px; line-height: 1.4; }
+  .popup-wilayah a.leaflet-popup-close-button { top: 8px; right: 8px; width: 28px; height: 28px; padding: 0; border-radius: 50%; background: rgba(42,21,18,.8); color: #fff; font: 700 18px/27px Arial, sans-serif; }
   /* Di HP, tombol peta disembunyikan selama popup terbuka supaya tidak menutupi isinya */
   @media (max-width: 600px) { .popup-terbuka .leaflet-control-container { display: none; } }
 </style>
@@ -210,6 +227,56 @@
     popupAnchor: [0, -38]
   });
 
+  // Bahan popup wilayah studi, diisi setelah masing-masing data selesai dimuat
+  var layerStudi, daftarUmkm, pendudukKelurahan = {};
+
+  function perbaruiPopupWilayah() {
+    if (layerStudi && layerStudi.isPopupOpen()) layerStudi.getPopup().update();
+  }
+
+  function barisWilayah(nama, isi) {
+    return '<div><dt>' + nama + '</dt><dd>' + (isi || 'Belum ada data') + '</dd></div>';
+  }
+
+  // Contoh hasil: "18 kecil, 2 besar"
+  function ringkasSkala(daftar) {
+    var jumlah = {};
+    daftar.forEach(function(f) {
+      var skala = (f.properties.skala_usaha || 'belum diisi').toLowerCase();
+      jumlah[skala] = (jumlah[skala] || 0) + 1;
+    });
+    return Object.keys(jumlah).map(function(skala) {
+      return jumlah[skala] + ' ' + aman(skala);
+    }).join(', ');
+  }
+
+  // Popup wilayah studi: keterangan kelurahan, arti simbol di peta, sumber data
+  function popupWilayah(layer) {
+    var p = layer.feature.properties;
+    var penduduk = pendudukKelurahan[p.KDEPUM];
+    return '<div class="kepala">' +
+        '<h3>Kelurahan ' + aman(p.NAMOBJ) + '</h3>' +
+        'Kecamatan ' + aman(p.WADMKC) + '<br>' + aman(p.WADMKK) + ', ' + aman(p.WADMPR) +
+      '</div>' +
+      '<div class="isi">' +
+        '<h4>Keterangan</h4>' +
+        '<dl>' +
+          barisWilayah('Luas wilayah', angka(p.LUASWH) + ' ha') +
+          barisWilayah('Penduduk', penduduk && angka(penduduk.total_penduduk) + ' jiwa') +
+          barisWilayah('UMKM di peta', daftarUmkm && daftarUmkm.length + ' titik') +
+          barisWilayah('Skala usaha', daftarUmkm && ringkasSkala(daftarUmkm)) +
+        '</dl>' +
+        '<h4>Simbol di peta</h4>' +
+        '<ul>' +
+          '<li><span class="garis"></span>Batas Kelurahan ' + aman(p.NAMOBJ) + '</li>' +
+          '<li><img src="<?=base_url()?>assets/marker_umkm.png" alt="">Titik UMKM kuliner</li>' +
+        '</ul>' +
+        '<div class="sumber">Sumber batas: BIG, 2023.' +
+          (penduduk ? '<br>Sumber penduduk: ' + aman(penduduk.sumber_penduduk) + ', ' + aman(penduduk.periode_penduduk) + '.' : '') +
+        '</div>' +
+      '</div>';
+  }
+
   // Data Titik UMKM (GeoJSON + isian assets/detail_umkm.csv)
   $.getJSON("<?=base_url()?>home/data", function(data) {
     L.geoJson(data, {
@@ -218,6 +285,8 @@
       },
       onEachFeature: popupUmkm
     }).addTo(umkmLayer);
+    daftarUmkm = data.features;
+    perbaruiPopupWilayah();
   });
 
   // Data Poligon 1: Batas Kelurahan Pondok Betung (wilayah studi)
@@ -228,13 +297,10 @@
       pane: 'paneStudi',
       style: { color: "#ffe600", weight: 3, fillColor: "#fdbb84", fillOpacity: 0.2 },
       onEachFeature: function(feature, layer) {
-        var p = feature.properties;
-        layer.bindPopup(
-          "<b>Kelurahan " + p.NAMOBJ + "</b><br>" +
-          "Kecamatan " + p.WADMKC + "<br>" +
-          p.WADMKK + ", " + p.WADMPR + "<br>" +
-          "Luas: " + angka(p.LUASWH) + " ha"
-        );
+        layerStudi = layer;
+        layer.bindPopup(popupWilayah, {
+          className: 'popup-wilayah', minWidth: 290, maxWidth: 290, maxHeight: Math.max(300, map.getSize().y - 70)
+        });
       }
     }).addTo(batasPondokBetung);
   });
@@ -274,8 +340,10 @@
       onEachFeature: function(feature, layer) {
         var p = feature.properties;
         layer.bindPopup("<b>Kelurahan " + p.kelurahan + "</b><br>Kecamatan " + p.kecamatan + "<br>" + infoWilayah(p));
+        pendudukKelurahan[p.kode_kel] = p;
       }
     }).addTo(batasKelurahan);
+    perbaruiPopupWilayah();
   });
 
   // Data Poligon 3: Batas Kecamatan se-Tangerang Selatan
