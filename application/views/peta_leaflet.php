@@ -5,7 +5,14 @@
   .popup-umkm .isi { padding: 12px 14px 14px; }
   .popup-umkm .jenis { color: #c5161d; font-size: 13px; font-weight: 700; }
   .popup-umkm h3 { margin: 1px 0 8px; font: 700 18px/1.25 Barlow, Arial, sans-serif; }
-  .popup-umkm .ket { margin: -4px 0 9px; }
+  .popup-umkm details { margin: 0 0 12px; border: 1px solid #ecc800; border-radius: 6px; overflow: hidden; }
+  .popup-umkm summary { display: flex; align-items: center; gap: 8px; padding: 8px 11px; background: #ffd91a; font-weight: 700; cursor: pointer; list-style: none; }
+  .popup-umkm summary::-webkit-details-marker { display: none; }
+  .popup-umkm summary:focus-visible { outline: 3px solid #c5161d; outline-offset: -3px; }
+  .popup-umkm summary i { color: #c5161d; }
+  .popup-umkm summary .panah { margin-left: auto; font-size: 12px; }
+  .popup-umkm details[open] .panah { transform: rotate(180deg); }
+  .popup-umkm details p { margin: 0; padding: 9px 11px 10px; }
   .popup-umkm .label { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 0 11px; margin: 0; border-bottom: 1px solid #eadfdc; font-size: 13px; font-weight: 700; }
   .popup-umkm .label span { padding: 2px 9px; border: 1px solid transparent; border-radius: 5px; }
   .popup-umkm .skala { background: #fff0b0; color: #5c4300; }
@@ -205,13 +212,14 @@
     var urlRute = 'https://www.google.com/maps/dir/?api=1&destination=' + titik.lat + ',' + titik.lng;
     var halal = /^halal$/i.test(p.status_halal);
 
-    layer.bindPopup(
+    var keterangan = p.keterangan_lengkap || p.keterangan;
+    var isi = L.DomUtil.create('div');
+    isi.innerHTML =
       '<a href="' + urlFoto + '" target="_blank" rel="noopener" title="Buka foto ukuran penuh">' +
       '<img class="foto" src="' + urlFoto + '" alt="Foto ' + aman(p.nama_toko) + '"></a>' +
       '<div class="isi">' +
         '<div class="jenis">' + aman(p.jenis_usaha) + '</div>' +
         '<h3>' + aman(p.nama_toko) + '</h3>' +
-        (p.keterangan ? '<div class="ket">' + aman(p.keterangan) + '</div>' : '') +
         '<div class="label">' +
           '<span class="' + (p.skala_usaha ? 'skala' : 'kosong') + '">' + (aman(p.skala_usaha) || 'Skala belum diisi') + '</span>' +
           '<span class="' + (halal ? 'halal' : 'nonhalal') + '">' + aman(p.status_halal) + '</span>' +
@@ -223,10 +231,19 @@
           barisInfo('fas fa-utensils', aman(p.layanan)) +
           barisInfo('fas fa-phone', p.no_telepon && '<a href="tel:' + aman(p.no_telepon.replace(/[^0-9+]/g, '')) + '">' + aman(p.no_telepon) + '</a>') +
         '</ul>' +
+        (keterangan ? '<details><summary><i class="fas fa-info-circle" aria-hidden="true"></i>Keterangan' +
+          '<i class="fas fa-chevron-down panah" aria-hidden="true"></i></summary>' +
+          '<p>' + aman(keterangan) + '</p></details>' : '') +
         '<a class="rute" href="' + urlRute + '" target="_blank" rel="noopener"><i class="fas fa-location-arrow" aria-hidden="true"></i> Arahkan ke Google Maps</a>' +
-      '</div>',
-      { className: 'popup-umkm', minWidth: 290, maxWidth: 290, maxHeight: Math.max(300, map.getSize().y - 70) }
-    );
+      '</div>';
+    layer.bindPopup(isi, { className: 'popup-umkm', minWidth: 290, maxWidth: 290, maxHeight: Math.max(300, map.getSize().y - 70) });
+
+    // Tinggi popup berubah saat Keterangan dibuka atau ditutup, jadi posisinya dihitung ulang
+    $(isi).find('details').on('toggle', function() {
+      if (!layer.isPopupOpen()) return;
+      layer.getPopup().update();
+      if (this.open) this.scrollIntoView({ block: 'nearest' });
+    });
     layer.bindTooltip(aman(p.nama_toko), { direction: 'top', offset: [0, -40] });
   }
 
