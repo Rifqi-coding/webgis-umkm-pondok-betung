@@ -125,7 +125,7 @@ footer a:focus-visible{outline-color:#ffd91a}
         if (m.feature.properties.id_umkm === el.dataset.umkm) {
           w.map.closePopup();
           // Pusat peta digeser ke atas titik supaya popup dan fotonya muat
-          var pusat = w.map.project(m.getLatLng(), 17).subtract([0, 260]);
+          var pusat = w.map.project(m.getLatLng(), 17).subtract([0, 280]);
           w.map.setView(w.map.unproject(pusat, 17), 17, { animate: false });
           m.openPopup();
         }
