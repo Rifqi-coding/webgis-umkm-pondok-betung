@@ -57,8 +57,16 @@ h2{font-size:clamp(32px,4vw,46px);color:#c5161d}
 iframe{width:100%;height:620px;border:6px solid #fff;display:block;background:#fff}
 footer{background:#2a1512;color:#f3e4e1;padding:44px 0}
 footer p{max-width:46em;margin:0 0 12px}
-@media(max-width:900px){.isi{grid-template-columns:1fr;gap:32px}.kartu{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:480px){.kartu img,.kolase img{height:130px}iframe{height:620px}}
+footer h2{color:#ffd91a;margin-bottom:16px}
+footer h3{margin:34px 0 6px;font-size:21px;line-height:1.3;color:#fff}
+.subjek{columns:3;column-gap:32px;margin:18px 0 0;padding:0 0 0 1.7em}
+.subjek li{break-inside:avoid;margin-bottom:14px;padding-left:4px}
+.subjek a{font-weight:700;color:#fff;text-decoration:none}
+.subjek a:hover,.subjek a.aktif{color:#ffd91a;text-decoration:underline;text-underline-offset:4px}
+.subjek span{display:block;font-size:15px;line-height:1.4;color:#d9c3be}
+footer a:focus-visible{outline-color:#ffd91a}
+@media(max-width:900px){.subjek{columns:2}.isi{grid-template-columns:1fr;gap:32px}.kartu{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.subjek{columns:1}.kartu img,.kolase img{height:130px}iframe{height:620px}}
 </style>
 </head>
 <body>
@@ -88,6 +96,18 @@ footer p{max-width:46em;margin:0 0 12px}
   <iframe id="petaFrame" src="<?=base_url()?>home" title="Peta <?=$nama_web?>" allowfullscreen></iframe>
 </div></section>
 <footer id="tentang"><div class="lebar">
+  <h2>Tentang</h2>
+  <h3>Kuliner di Pondok Betung</h3>
+  <p>Web ini memetakan <?=count($umkm)?> UMKM kuliner di Kelurahan Pondok Betung, Kecamatan Pondok Aren, Kota Tangerang Selatan. Jenisnya beragam, mulai dari bakso, mie ayam, seblak, bubur ayam, dan nasi goreng sampai warteg, jajanan, katering, dan kedai kopi.</p>
+  <p>Setiap titik di peta dilengkapi foto, alamat, jam buka, kisaran harga, layanan, dan status halal.</p>
+  <h3>UMKM yang menjadi subjek</h3>
+  <p>Klik namanya untuk melihat lokasinya di peta.</p>
+  <ol class="subjek">
+<?php foreach ($umkm as $u): ?>
+    <li><a href="#peta" data-umkm="<?=html_escape($u['id_umkm'])?>"><?=html_escape($u['nama_toko'])?></a><span><?=html_escape($u['keterangan'])?></span></li>
+<?php endforeach; ?>
+  </ol>
+  <h3>Pembuat</h3>
   <p>Aplikasi ini dikembangkan oleh <?=$kelompok?> (<?=$anggota?>) untuk tugas mata kuliah Aplikasi Sistem Informasi Geografi, memakai data GeoJSON (EPSG:4326), CodeIgniter 3, dan Leaflet.</p>
 </div></footer>
 <script>

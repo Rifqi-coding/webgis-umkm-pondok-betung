@@ -5,6 +5,7 @@
   .popup-umkm .isi { padding: 12px 14px 14px; }
   .popup-umkm .jenis { color: #c5161d; font-size: 13px; font-weight: 700; }
   .popup-umkm h3 { margin: 1px 0 8px; font: 700 18px/1.25 Barlow, Arial, sans-serif; }
+  .popup-umkm .ket { margin: -4px 0 9px; }
   .popup-umkm .label { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 0 11px; margin: 0; border-bottom: 1px solid #eadfdc; font-size: 13px; font-weight: 700; }
   .popup-umkm .label span { padding: 2px 9px; border: 1px solid transparent; border-radius: 5px; }
   .popup-umkm .skala { background: #fff0b0; color: #5c4300; }
@@ -38,6 +39,15 @@
   .popup-wilayah .garis { width: 24px; height: 16px; border: 3px solid #ffe600; background: #b98a68; }
   .popup-wilayah .sumber { color: #75615c; font-size: 12px; line-height: 1.4; }
   .popup-wilayah a.leaflet-popup-close-button { top: 8px; right: 8px; width: 28px; height: 28px; padding: 0; border-radius: 50%; background: rgba(42,21,18,.8); color: #fff; font: 700 18px/27px Arial, sans-serif; }
+  /* Tombol Keterangan di pojok kanan atas peta, isinya sama dengan popup wilayah studi */
+  .kontrol-keterangan { position: relative; }
+  .kontrol-keterangan button { display: block; padding: 8px 12px; border: 2px solid rgba(0,0,0,.2); border-radius: 5px; background: #fff; background-clip: padding-box; color: #2a1512; font: 700 14px/1.3 Barlow, Arial, sans-serif; cursor: pointer; }
+  .kontrol-keterangan button i { color: #c5161d; margin-right: 4px; }
+  .kontrol-keterangan button:hover, .kontrol-keterangan button[aria-expanded="true"] { background-color: #ffd91a; }
+  .kontrol-keterangan button:focus-visible { outline: 3px solid #c5161d; }
+  .panel-keterangan { position: absolute; top: calc(100% + 6px); right: 0; width: 290px; max-height: calc(100vh - 125px); overflow-y: auto; border-radius: 12px; background: #fff; box-shadow: 0 3px 14px rgba(0,0,0,.4); font: 14px/1.45 Barlow, Arial, sans-serif; color: #2a1512; }
+  .panel-keterangan[hidden] { display: none; }
+  .keterangan-terbuka .leaflet-top { z-index: 1001; }
   /* Di HP, tombol peta disembunyikan selama popup terbuka supaya tidak menutupi isinya */
   @media (max-width: 600px) { .popup-terbuka .leaflet-control-container { display: none; } }
 </style>
@@ -201,6 +211,7 @@
       '<div class="isi">' +
         '<div class="jenis">' + aman(p.jenis_usaha) + '</div>' +
         '<h3>' + aman(p.nama_toko) + '</h3>' +
+        (p.keterangan ? '<div class="ket">' + aman(p.keterangan) + '</div>' : '') +
         '<div class="label">' +
           '<span class="' + (p.skala_usaha ? 'skala' : 'kosong') + '">' + (aman(p.skala_usaha) || 'Skala belum diisi') + '</span>' +
           '<span class="' + (halal ? 'halal' : 'nonhalal') + '">' + aman(p.status_halal) + '</span>' +
@@ -231,7 +242,9 @@
   var layerStudi, daftarUmkm, pendudukKelurahan = {};
 
   function perbaruiPopupWilayah() {
-    if (layerStudi && layerStudi.isPopupOpen()) layerStudi.getPopup().update();
+    if (!layerStudi) return;
+    if (layerStudi.isPopupOpen()) layerStudi.getPopup().update();
+    panelKeterangan.innerHTML = popupWilayah(layerStudi);
   }
 
   function barisWilayah(nama, isi) {
@@ -277,6 +290,33 @@
       '</div>';
   }
 
+  // Tombol Keterangan: klik untuk membuka, klik lagi untuk menutup
+  var panelKeterangan, tombolKeterangan;
+
+  function bukaKeterangan(buka) {
+    if (buka) map.closePopup();
+    panelKeterangan.hidden = !buka;
+    tombolKeterangan.setAttribute('aria-expanded', buka);
+    $(map.getContainer()).toggleClass('keterangan-terbuka', buka);
+  }
+
+  var kontrolKeterangan = L.control({position: 'topright'});
+  kontrolKeterangan.onAdd = function() {
+    var div = L.DomUtil.create('div', 'kontrol-keterangan');
+    div.innerHTML = '<button type="button" aria-expanded="false" aria-controls="panelKeterangan">' +
+      '<i class="fas fa-info-circle" aria-hidden="true"></i> Keterangan</button>' +
+      '<div id="panelKeterangan" class="popup-wilayah panel-keterangan" hidden>' +
+      '<div class="isi">Memuat data...</div></div>';
+    tombolKeterangan = div.firstChild;
+    panelKeterangan = div.lastChild;
+    L.DomEvent.disableClickPropagation(div);
+    L.DomEvent.disableScrollPropagation(div);
+    L.DomEvent.on(tombolKeterangan, 'click', function() { bukaKeterangan(panelKeterangan.hidden); });
+    return div;
+  };
+  kontrolKeterangan.addTo(map);
+  map.on('popupopen', function() { bukaKeterangan(false); });
+
   // Data Titik UMKM (GeoJSON + isian assets/detail_umkm.csv)
   $.getJSON("<?=base_url()?>home/data", function(data) {
     L.geoJson(data, {
@@ -298,6 +338,7 @@
       style: { color: "#ffe600", weight: 3, fillColor: "#fdbb84", fillOpacity: 0.2 },
       onEachFeature: function(feature, layer) {
         layerStudi = layer;
+        perbaruiPopupWilayah();
         layer.bindPopup(popupWilayah, {
           className: 'popup-wilayah', minWidth: 290, maxWidth: 290, maxHeight: Math.max(300, map.getSize().y - 70)
         });

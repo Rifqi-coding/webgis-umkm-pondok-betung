@@ -1,22 +1,22 @@
 sep=;
-no;nama_toko;skala_usaha;status_halal;jam_buka;layanan;no_telepon;kisaran_harga;sumber
-1;Warkop Cak UL;Kecil;Halal;Setiap hari 06.00-01.00;Dine in / Take away / Outdoor;;Rp1.000-Rp25.000;Data Excel Zidane, 27-12-2026. Telepon di Excel bertanda estimasi, tidak dipakai
-2;Seblak mamah rahma;Kecil;Halal;Senin-Sabtu 11.00-21.00 | Minggu 09.00-21.00;Take away / Delivery;0856-1615-814;Rp1.000-Rp25.000;Data Excel Zidane, 27-12-2026
-3;Nina pastel and cookies;Kecil;Halal;08.00-20.00 (estimasi);Take away / Delivery (pre-order H-2);0877-7791-0279;Rp15.000-Rp125.000;Data Excel Zidane, 27-12-2026
-4;Martabak Muda;Kecil;Halal;Setiap hari 16.00-02.15;Dine in / Take away / Delivery;0857-1416-6142;Rp20.000-Rp68.000;Data Excel Zidane, 27-12-2026
-5;Bakso MM 73;Kecil;Halal;Setiap hari 08.00-23.00;Dine in / Take away / Delivery;0812-1940-9272;Rp17.000-Rp50.000;Data Excel Zidane, 27-12-2026
-6;Fathan catering;Kecil;Halal;08.00-17.00 (estimasi);Dine in / Take away / Delivery / Catering;0838-9389-8548;Rp15.000-Rp35.000 (estimasi);Data Excel Zidane, 27-12-2026
-7;Warung Makan Dapur Rizqie;Kecil;Halal;Senin-Kamis 05.30-20.00 | Jumat 06.00-20.30 | Sabtu 05.00-20.30 | Minggu 05.30-20.30;Dine in / Take away / Delivery;0818-0256-0008;Rp10.000-Rp25.000 (estimasi);"Data Excel Zidane, 27-12-2026. Telepon di Excel bertanda estimasi, tidak dipakai; dipakai nomor Google Maps. Jam di Excel bertanda estimasi; dipakai jam Google Maps"
-8;Bakso Gajah Mungkur;Kecil;Halal;Setiap hari 10.00-22.00;Dine in / Take away / Delivery / Catering;0822-1375-2226;Rp16.500-Rp52.000;Data Excel Zidane, 27-12-2026
-9;CREPES Dan Ngemil;Kecil;Halal;Setiap hari 09.00-23.00;Take away / Delivery;0813-8649-8175;Rp5.000-Rp15.000;Data Excel Zidane, 27-12-2026
-10;JAJANAN BUNDA ALFAN;Kecil;Halal;Setiap hari 10.00-20.00;Dine in / Take away;0814-1336-0116;Rp5.000-Rp25.000 (estimasi);Data Excel Zidane, 27-12-2026
-11;Kopi Camar;Kecil;Halal;Selasa-Minggu 13.00-22.00 | Senin tutup;Dine in / Take away / Delivery / Outdoor;0821-2510-5427;Rp15.000-Rp50.000;Data Excel Zidane, 27-12-2026
-12;Rocky Rooster Pondok Aren;Besar;Halal;Setiap hari 07.00-20.00;Dine in / Take away / Delivery;0878-5115-1432;Rp4.000-Rp105.000;Data Excel Zidane, 27-12-2026. Skala: Besar (Waralaba). Harga: spanduk di foto toko. Drive-through di Excel tidak ditampilkan
-13;Bubur Ayam BONKOP;Kecil;Halal;Setiap hari 05.00-21.00;Dine in / Take away;0851-5786-6771;Rp10.000-Rp25.000 (estimasi);Data Excel Zidane, 27-12-2026
-14;Kedai Ma Ndut;Kecil;Halal;Setiap hari 11.00-21.00;Dine in / Take away / Delivery;0838-7775-1099;Rp10.000-Rp50.000;Data Excel Zidane, 27-12-2026
-15;Titik Seduh Bintaro;Kecil;Halal;Setiap hari 12.00-00.00;Dine in / Take away / Delivery / Outdoor;;Rp20.000-Rp50.000;Data Excel Zidane, 27-12-2026. Telepon di Excel bertanda estimasi, tidak dipakai
-16;Mie Ayam Djoedes Wadassari;Kecil;Halal;Setiap hari 10.00-21.00;Dine in / Take away / Delivery;0823-1005-6767;Rp14.000-Rp36.000;Data Excel Zidane, 27-12-2026
-17;Nasi Goreng Camar 1;Kecil;Halal;Setiap hari 17.00-01.00;Dine in / Take away / Delivery;;Rp16.000-Rp40.000;Data Excel Zidane, 27-12-2026. Telepon di Excel bertanda estimasi, tidak dipakai
-18;WARTEG Citra Idola;Kecil;Halal;07.00-21.00;Dine in / Take away / Nasi box;0878-0931-0106;Rp10.000-Rp25.000 (estimasi);Data Excel Zidane, 27-12-2026. Telepon dan jam sama dengan cabang Warteg Citra Idola Bahari (dikonfirmasi Zidane)
-19;Cafe Queen 135;Kecil;Halal;Setiap hari 17.00-22.00;Dine in / Take away / Delivery;0858-7771-6860;Rp10.000-Rp25.000;Data Excel Zidane, 27-12-2026
-20;Waroeng Spesial Sambal;Besar;Halal;Senin-Kamis 10.00-21.00 | Jumat 13.00-21.30 | Sabtu-Minggu 10.00-21.30;Dine in / Take away / Delivery;0813-9131-2205;Rp15.000-Rp50.000;Data Excel Zidane, 27-12-2026. Skala: Besar (Jaringan nasional)
+no;nama_toko;keterangan;skala_usaha;status_halal;jam_buka;layanan;no_telepon;kisaran_harga;sumber
+1;Warkop Cak UL;Warung kopi, bisa minum di tempat;Kecil;Halal;Setiap hari 06.00-01.00;Dine in / Take away / Outdoor;;Rp1.000-Rp25.000;Data Excel Zidane, 27-12-2026. Telepon di Excel bertanda estimasi, tidak dipakai
+2;Seblak mamah rahma;Warung seblak, buka sampai malam;Kecil;Halal;Senin-Sabtu 11.00-21.00 | Minggu 09.00-21.00;Take away / Delivery;0856-1615-814;Rp1.000-Rp25.000;Data Excel Zidane, 27-12-2026
+3;Nina pastel and cookies;Pastel dan kue kering, pesan H-2;Kecil;Halal;08.00-20.00 (estimasi);Take away / Delivery (pre-order H-2);0877-7791-0279;Rp15.000-Rp125.000;Data Excel Zidane, 27-12-2026
+4;Martabak Muda;Martabak, harga mulai Rp20.000;Kecil;Halal;Setiap hari 16.00-02.15;Dine in / Take away / Delivery;0857-1416-6142;Rp20.000-Rp68.000;Data Excel Zidane, 27-12-2026
+5;Bakso MM 73;Bakso, es campur, dan es teler;Kecil;Halal;Setiap hari 08.00-23.00;Dine in / Take away / Delivery;0812-1940-9272;Rp17.000-Rp50.000;Data Excel Zidane, 27-12-2026
+6;Fathan catering;Katering, menerima pesanan;Kecil;Halal;08.00-17.00 (estimasi);Dine in / Take away / Delivery / Catering;0838-9389-8548;Rp15.000-Rp35.000 (estimasi);Data Excel Zidane, 27-12-2026
+7;Warung Makan Dapur Rizqie;Seblak bakso, ayam goreng, es campur;Kecil;Halal;Senin-Kamis 05.30-20.00 | Jumat 06.00-20.30 | Sabtu 05.00-20.30 | Minggu 05.30-20.30;Dine in / Take away / Delivery;0818-0256-0008;Rp10.000-Rp25.000 (estimasi);"Data Excel Zidane, 27-12-2026. Telepon di Excel bertanda estimasi, tidak dipakai; dipakai nomor Google Maps. Jam di Excel bertanda estimasi; dipakai jam Google Maps"
+8;Bakso Gajah Mungkur;Bakso, juga menerima katering;Kecil;Halal;Setiap hari 10.00-22.00;Dine in / Take away / Delivery / Catering;0822-1375-2226;Rp16.500-Rp52.000;Data Excel Zidane, 27-12-2026
+9;CREPES Dan Ngemil;Crepes, cilor, cibay, dan minuman;Kecil;Halal;Setiap hari 09.00-23.00;Take away / Delivery;0813-8649-8175;Rp5.000-Rp15.000;Data Excel Zidane, 27-12-2026
+10;JAJANAN BUNDA ALFAN;Warung jajanan dan minuman sachet;Kecil;Halal;Setiap hari 10.00-20.00;Dine in / Take away;0814-1336-0116;Rp5.000-Rp25.000 (estimasi);Data Excel Zidane, 27-12-2026
+11;Kopi Camar;Kedai kopi dengan area outdoor;Kecil;Halal;Selasa-Minggu 13.00-22.00 | Senin tutup;Dine in / Take away / Delivery / Outdoor;0821-2510-5427;Rp15.000-Rp50.000;Data Excel Zidane, 27-12-2026
+12;Rocky Rooster Pondok Aren;Ayam goreng tepung, cabang waralaba;Besar;Halal;Setiap hari 07.00-20.00;Dine in / Take away / Delivery;0878-5115-1432;Rp4.000-Rp105.000;Data Excel Zidane, 27-12-2026. Skala: Besar (Waralaba). Harga: spanduk di foto toko. Drive-through di Excel tidak ditampilkan
+13;Bubur Ayam BONKOP;Bubur ayam, buka dari jam 05.00;Kecil;Halal;Setiap hari 05.00-21.00;Dine in / Take away;0851-5786-6771;Rp10.000-Rp25.000 (estimasi);Data Excel Zidane, 27-12-2026
+14;Kedai Ma Ndut;Kedai makan, buka jam 11.00-21.00;Kecil;Halal;Setiap hari 11.00-21.00;Dine in / Take away / Delivery;0838-7775-1099;Rp10.000-Rp50.000;Data Excel Zidane, 27-12-2026
+15;Titik Seduh Bintaro;Kafe kopi dengan area outdoor;Kecil;Halal;Setiap hari 12.00-00.00;Dine in / Take away / Delivery / Outdoor;;Rp20.000-Rp50.000;Data Excel Zidane, 27-12-2026. Telepon di Excel bertanda estimasi, tidak dipakai
+16;Mie Ayam Djoedes Wadassari;Mie ayam, buka jam 10.00-21.00;Kecil;Halal;Setiap hari 10.00-21.00;Dine in / Take away / Delivery;0823-1005-6767;Rp14.000-Rp36.000;Data Excel Zidane, 27-12-2026
+17;Nasi Goreng Camar 1;Nasi, mie, dan kwetiau goreng;Kecil;Halal;Setiap hari 17.00-01.00;Dine in / Take away / Delivery;;Rp16.000-Rp40.000;Data Excel Zidane, 27-12-2026. Telepon di Excel bertanda estimasi, tidak dipakai
+18;WARTEG Citra Idola;Warteg, menerima pesanan nasi box;Kecil;Halal;07.00-21.00;Dine in / Take away / Nasi box;0878-0931-0106;Rp10.000-Rp25.000 (estimasi);Data Excel Zidane, 27-12-2026. Telepon dan jam sama dengan cabang Warteg Citra Idola Bahari (dikonfirmasi Zidane)
+19;Cafe Queen 135;Kafe dengan menu seblak;Kecil;Halal;Setiap hari 17.00-22.00;Dine in / Take away / Delivery;0858-7771-6860;Rp10.000-Rp25.000;Data Excel Zidane, 27-12-2026
+20;Waroeng Spesial Sambal;Aneka sambal, lauk, dan sayuran;Besar;Halal;Senin-Kamis 10.00-21.00 | Jumat 13.00-21.30 | Sabtu-Minggu 10.00-21.30;Dine in / Take away / Delivery;0813-9131-2205;Rp15.000-Rp50.000;Data Excel Zidane, 27-12-2026. Skala: Besar (Jaringan nasional)
