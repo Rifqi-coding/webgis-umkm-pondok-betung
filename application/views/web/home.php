@@ -42,6 +42,16 @@ h1{font-size:clamp(44px,6.4vw,84px);color:#ffd91a}
 .isi p{font-size:19px;max-width:34em;margin:20px 0 28px}
 .tombol{display:inline-block;background:#ffd91a;color:#2a1512;font-weight:700;text-decoration:none;padding:13px 26px;border-radius:4px}
 .tombol:hover{background:#fff}
+.aksi{display:flex;flex-wrap:wrap;gap:12px}
+.tombol-ket{padding:11px 24px;border:2px solid #ffd91a;border-radius:4px;background:transparent;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.tombol-ket:hover,.tombol-ket[aria-expanded="true"]{background:#fff;border-color:#fff;color:#2a1512}
+.aksi :focus-visible{outline:3px solid #fff;outline-offset:3px}
+.panel-ket{margin-top:18px;max-width:560px;padding:18px 22px 20px;border-top:4px solid #ffd91a;border-radius:4px;background:#fff;color:#2a1512}
+.panel-ket h2{font:700 20px/1.3 Barlow,Arial,sans-serif;margin-bottom:6px}
+.isi .panel-ket p{font-size:16px;margin:0 0 12px}
+.panel-ket dl{margin:0;font-size:16px}
+.panel-ket dl div{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:7px 0;border-top:1px solid #eadfdc}
+.panel-ket dt{font-weight:700}.panel-ket dd{margin:0}
 .kolase{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .kolase img{width:100%;height:190px;object-fit:cover;display:block;border:5px solid #fff}
 section{padding:68px 0}
@@ -76,7 +86,19 @@ footer a:focus-visible{outline-color:#ffd91a}
     <div>
       <h1>Jajan apa ya di Pondok Betung?</h1>
       <p><?=count($umkm)?> UMKM kuliner di Kelurahan Pondok Betung, Tangerang Selatan, lengkap dengan foto, alamat, status halal, dan titiknya di peta.</p>
-      <a class="tombol" href="#peta">Buka peta</a>
+      <div class="aksi">
+        <a class="tombol" href="#peta">Buka peta</a>
+        <button type="button" class="tombol-ket" id="tombolKet" aria-expanded="false" aria-controls="panelKet">Keterangan</button>
+      </div>
+      <div class="panel-ket" id="panelKet" hidden>
+        <h2>Keterangan</h2>
+        <p>Web ini berisi peta tempat makan, jajan, dan ngopi di Kelurahan Pondok Betung, Kecamatan Pondok Aren.</p>
+        <dl>
+          <div><dt>Daftar UMKM</dt><dd>Foto dan alamat <?=count($umkm)?> UMKM. Klik salah satu untuk membuka titiknya di peta.</dd></div>
+          <div><dt>Peta</dt><dd>Klik ikon oranye untuk melihat jam buka, harga, layanan, dan keterangan tiap toko.</dd></div>
+          <div><dt>Tentang</dt><dd>Penjelasan kuliner di Pondok Betung dan UMKM yang menjadi subjek.</dd></div>
+        </dl>
+      </div>
     </div>
     <div class="kolase"><?php foreach (array(4, 17, 11, 8) as $i): ?><img src="<?=$umkm[$i]['url_foto']?>" alt="<?=html_escape($umkm[$i]['nama_toko'])?>"><?php endforeach; ?></div>
   </div>
@@ -111,6 +133,13 @@ footer a:focus-visible{outline-color:#ffd91a}
   <p>Aplikasi ini dikembangkan oleh <?=$kelompok?> (<?=$anggota?>) untuk tugas mata kuliah Aplikasi Sistem Informasi Geografi, memakai data GeoJSON (EPSG:4326), CodeIgniter 3, dan Leaflet.</p>
 </div></footer>
 <script>
+  // Tombol Keterangan di bagian atas: klik untuk membuka, klik lagi untuk menutup
+  document.getElementById('tombolKet').addEventListener('click', function () {
+    var panel = document.getElementById('panelKet');
+    panel.hidden = !panel.hidden;
+    this.setAttribute('aria-expanded', String(!panel.hidden));
+  });
+
   // Klik nama UMKM: peta di iframe pindah ke titiknya dan membuka popup
   document.addEventListener('click', function (e) {
     var el = e.target.closest('[data-umkm]');
