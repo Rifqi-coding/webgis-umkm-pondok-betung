@@ -66,7 +66,7 @@ footer p{max-width:46em;margin:0 0 12px}
   <nav><a href="<?=base_url()?>"><?=$nama_web?></a><div><a href="#umkm">UMKM</a><a href="#peta">Peta</a><a href="#tentang">Tentang</a></div></nav>
   <div class="isi">
     <div>
-      <h1>Jajan apa di Pondok Betung?</h1>
+      <h1>Jajan apa ya di Pondok Betung?</h1>
       <p><?=count($umkm)?> UMKM kuliner di Kelurahan Pondok Betung, Tangerang Selatan, lengkap dengan foto, alamat, status halal, dan titiknya di peta.</p>
       <a class="tombol" href="#peta">Buka peta</a>
     </div>
