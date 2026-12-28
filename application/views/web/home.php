@@ -2,8 +2,8 @@
 defined('BASEPATH') OR exit('No direct script access allowed');
 
 // ===== GANTI DI SINI: dipakai di seluruh halaman depan =====
-$nama_web = 'WebGIS UMKM Pondok Betung';
-$kelompok = 'Kelompok 9';
+$nama_web = 'WebGIS UMKM Pondok Betung NIH';
+$kelompok = 'Kelompok 9 (Sembilan)';
 $anggota  = 'Rifqi dan Zidane';
 
 // Data UMKM sama dengan yang dipakai peta
